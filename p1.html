@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #ff3f6c;
+      padding: 15px;
+      text-align: center;
+      color: white;
+      font-size: 22px;
+    }
+
+    .search-bar {
+      text-align: center;
+      margin: 15px;
+    }
+    .search-bar input {
+      width: 60%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 10px;
+      text-align: center;
+    }
+    .price {
+      color: green;
+      font-weight: bold;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 5px;
+    }
+    .btn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: none;
+      background: #ff3f6c;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #e23458;
+    }
+    .card img {
+  width: 200px;  
+  height: 300px;  
+  object-fit: contain; 
+  margin: auto;   
+  display: block; 
+}
+  </style>
+</head>
+<body>
+
+  <header>My Shopping Page</header>
+
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Search products..." onkeyup="searchProducts()">
+  </div>
+
+  <div class="products" id="product-list">
+    <div class="card">
+      <img src="image1.jpg" alt="Kurta">
+      <div class="card-content">
+        <h3>Women Printed Kurta</h3>
+        <p><span class="price">₹499</span><span class="old-price">₹999</span></p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="image2.jpeg" alt="Kurta">
+      <div class="card-content">
+        <h3>Floral Kurta Set</h3>
+        <p><span class="price">₹799</span><span class="old-price">₹1599</span></p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="image3.jpg" width="300" height="200" alt="Kurta">
+      <div class="card-content">
+        <h3>Ethnic Motif Dress</h3>
+        <p><span class="price">₹599</span><span class="old-price">₹1199</span></p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function searchProducts() {
+      let input = document.getElementById("search").value.toLowerCase();
+      let products = document.getElementById("product-list").getElementsByClassName("card");
+
+      for (let i = 0; i < products.length; i++) {
+        let title = products[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+        if (title.includes(input)) {
+          products[i].style.display = "block";
+        } else {
+          products[i].style.display = "none";
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
