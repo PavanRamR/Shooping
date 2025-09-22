@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Shopping Cards</title>
+
+</head>
+ <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+   
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 250px;
+      
+      position: relative;
+      transition: transform 0.3s;
+      flex: 1 1 calc(33.333% - 40px);
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: red;
+      color: white;
+      padding: 5px 10px;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+
+    .card-content {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .price {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #888;
+      margin-right: 10px;
+    }
+
+    .new-price {
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    .btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 992px) {
+      .card {
+        flex: 1 1 calc(50% - 40px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+<body>
+
+  <h1> Shopping Cards with Discounts</h1>
+
+  <div class="card-container">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="discount-badge">20% OFF</div>
+      <img src="F:\TechWork\images\shirt.jpeg" alt="Product 1">
+      <div class="card-content">
+        <h3>T-shirt</h3>
+        <p class="price">
+          <span class="old-price">$500</span>
+          <span class="new-price">$250</span>
+        </p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="discount-badge">30% OFF</div>
+      <img src="F:\TechWork\images\shirtmen.jpg" alt="Product 2">
+      <div class="card-content">
+        <h3>Shirt</h3>
+        <p class="price">
+          <span class="old-price">$42.85</span>
+          <span class="new-price">$29.99</span>
+        </p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="discount-badge">25% OFF</div>
+      <img src="F:\TechWork\images\shirt.jpeg" alt="Product 3">
+      <div class="card-content">
+        <h3>Product 3</h3>
+        <p class="price">
+          <span class="old-price">$52.99</span>
+          <span class="new-price">$39.99</span>
+        </p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
